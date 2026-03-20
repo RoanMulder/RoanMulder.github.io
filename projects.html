@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projecten — Roan Mulder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Projects-specific styles ── */
+    .card {
+      max-width: 540px;
+    }
+
+    .projects-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ── Project row ── */
+    .project {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s, border-color .15s, box-shadow .15s, transform .15s;
+    }
+
+    .project:hover {
+      background: #fafafa;
+      border-color: #d0d0d6;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+      transform: translateY(-1px);
+    }
+
+    /* ── Small thumbnail ── */
+    .proj-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #f0f0f3 0%, #e8e8ec 100%);
+    }
+
+    .proj-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proj-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proj-thumb-placeholder svg {
+      width: 18px;
+      height: 18px;
+      color: #c0c0ca;
+    }
+
+    /* ── Title (middle, grows) ── */
+    .proj-title {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Language icons — rechts uitgelijnd ── */
+    .proj-langs {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .lang-icon {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    @media (max-width: 420px) {
+      .projects-list { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <a href="index.html" class="back-btn" aria-label="Terug">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div>
+        <h1>Projecten</h1>
+      </div>
+    </div>
+
+    <!-- List -->
+    <div class="projects-list">
+
+      <a href="project-1.html" class="project">
+        <div class="proj-thumb">
+          <!-- Vervang door: <img src="foto-project-1.jpg" alt="..." /> -->
+          <div class="proj-thumb-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+        </div>
+        <span class="proj-title">Project naam</span>
+        <div class="proj-langs">
+          <div class="icon-wrap"><img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" title="React" /></div>
+          <div class="icon-wrap"><img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" /></div>
+          <div class="icon-wrap"><img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" /></div>
+        </div>
+      </a>
+
+      <a href="project-2.html" class="project">
+        <div class="proj-thumb">
+          <div class="proj-thumb-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+        </div>
+        <span class="proj-title">Project naam</span>
+        <div class="proj-langs">
+          <div class="icon-wrap"><img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" title="Figma" /></div>
+          <div class="icon-wrap"><img class="lang-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS" title="CSS" /></div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <span>2 projecten</span>
+    </div>
+
+  </div>
+
+</body>
+</html>

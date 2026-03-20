@@ -1,0 +1,320 @@
+/* ─────────────────────────────────────────────────────────────
+   style.css — Roan Mulder Portfolio
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Design tokens ────────────────────────────────────────── */
+:root {
+  --bg:        #f5f5f7;
+  --surface:   #ffffff;
+  --border:    #e2e2e5;
+  --text:      #1a1a1a;
+  --muted:     #888892;
+  --grid:      #dcdce2;
+  --radius:    20px;
+  --shadow:    0 2px 12px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.2);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.10), 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  /* reken-schrift grid */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Card header ──────────────────────────────────────────── */
+.card-header {
+  padding: 28px 28px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.card-header p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* ── Card footer ──────────────────────────────────────────── */
+.card-footer {
+  border-top: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-footer span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Back button ──────────────────────────────────────────── */
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color .15s, border-color .15s, background .15s, transform .15s;
+}
+
+.back-btn:hover {
+  color: var(--text);
+  border-color: #b8b8c2;
+  background: #fff;
+  transform: translateX(-1px);
+}
+
+.back-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+  border: 1.5px solid transparent;
+  flex: 1;
+  min-width: 110px;
+  max-width: 160px;
+}
+
+/* shine sweep */
+.btn::after {
+  background: #fff;
+  content: "";
+  height: 155px;
+  left: -75px;
+  opacity: .2;
+  position: absolute;
+  top: -50px;
+  transform: rotate(35deg);
+  transition: left 550ms cubic-bezier(0.19, 1, 0.22, 1);
+  width: 50px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 120%;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* dark variant */
+.btn-dark {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.10);
+}
+
+.btn-dark:hover {
+  box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.12);
+}
+
+/* white / outline variant */
+.btn-white {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+}
+
+.btn-white::after {
+  opacity: .10;
+}
+
+.btn-white:hover {
+  border-color: #b8b8c2;
+  box-shadow: 0 4px 16px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+}
+
+/* ── Icon buttons (contact) ───────────────────────────────── */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  text-decoration: none;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.13), 0 1px 3px rgba(0,0,0,.08);
+  transition: transform .2s ease, box-shadow .2s ease, color .2s ease, background .2s ease;
+}
+
+/* glans sweep */
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -50px;
+  width: 28px;
+  height: 90px;
+  background: #fff;
+  opacity: .28;
+  transform: rotate(35deg);
+  transition: left 520ms cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.icon-btn:hover::after {
+  left: 120%;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.10);
+  color: var(--text);
+  background: #fff;
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Icon shine wrap (glans per individueel icon) ────────── */
+.icon-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  display: inline-flex;
+  line-height: 0;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.22), 0 1px 4px rgba(0,0,0,.14);
+}
+
+.icon-wrap::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -25px;
+  width: 11px;
+  height: 55px;
+  background: #fff;
+  opacity: .55;
+  transform: rotate(35deg);
+  transition: left 480ms cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+}
+
+.icon-wrap:hover::after {
+  left: 130%;
+}
+
+/* ── Tags ─────────────────────────────────────────────────── */
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 420px) {
+  body { padding: 24px 16px; }
+  .card { border-radius: 16px; }
+  .btn  { font-size: 13px; padding: 9px 16px; }
+}

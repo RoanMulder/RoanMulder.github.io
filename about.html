@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Over mij — Roan Mulder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── About-specific styles ── */
+    .card {
+      max-width: 540px;
+    }
+
+    .about-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-y: auto;
+      max-height: 560px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .about-body::-webkit-scrollbar { width: 5px; }
+    .about-body::-webkit-scrollbar-track { background: transparent; }
+    .about-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    /* ── Profile row ── */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar-sm {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #ebebee;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(0,0,0,.04);
+    }
+
+    .avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .profile-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Section ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .about-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* ── Skills icons (draaiende devicons) ── */
+    .skills-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 20px;
+    }
+
+    .skill-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-devicon {
+      width: 25px;
+      height: 25px;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .skill-icon-item span {
+      display: none;
+    }
+
+    /* ── Timeline ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      display: none;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 18px;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-content {}
+
+    .tl-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tl-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tl-date {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    @media (max-width: 420px) {
+      .about-body { padding: 20px 20px; max-height: none; }
+      .profile-row { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <a href="index.html" class="back-btn" aria-label="Terug">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div>
+        <h1>Over mij</h1>
+        <p>Wie is Roan Mulder?</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="about-body">
+
+      <!-- Profile -->
+      <div class="profile-row">
+        <div class="avatar-sm">
+          <img src="pfp.jpeg" alt="Roan Mulder" />
+        </div>
+        <div class="profile-info">
+          <h2>Roan Mulder</h2>
+          <p>F-Developer &amp; Bookworm &amp; Athlete · Nederland</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Bio -->
+      <div>
+        <p class="section-label">Over mij</p>
+        <p class="about-text">
+          I'm a frontend developer with an eye for detail and a preference for interfaces that look good and feel smooth. I can do backend too, but I lean more towards the frontend.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Skills -->
+      <div>
+        <p class="section-label">Skills</p>
+        <div class="skills-icons">
+
+          <div class="skill-icon-item">
+            <div class="icon-wrap"><img class="skill-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" /></div>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="skill-icon-item">
+            <div class="icon-wrap"><img class="skill-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" /></div>
+            <span>TypeScript</span>
+          </div>
+
+          <div class="skill-icon-item">
+            <div class="icon-wrap"><img class="skill-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" /></div>
+            <span>Figma</span>
+          </div>
+
+          <div class="skill-icon-item">
+            <div class="icon-wrap"><img class="skill-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS" /></div>
+            <span>CSS / HTML</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Timeline -->
+      <div>
+        <p class="section-label">Ervaring</p>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">Yonder <span class="tl-date">— 2023 – heden</span></div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">DST <span class="tl-date">— aug. 2025 – jan. 2026</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <span>mulder.roan@gmail.com</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
